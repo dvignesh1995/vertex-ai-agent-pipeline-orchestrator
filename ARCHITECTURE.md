@@ -6,6 +6,72 @@ A detailed technical reference for the **Vertex Agent Pipeline Orchestrator** �
 
 ## System Architecture
 
+
+### Mermaid flowchart: Scenario Planner Agent (ADK) with tools + confirmations
+```mermaid
+flowchart TD
+  %% UI and Agent
+  UI["🧑‍💻 Chatbot UI<br/>(Cloud Run)"]:::ui -->|user message| Agent["🤖 Agent (Vertex ADK)<br/>(Cloud Run)"]:::agent
+
+  %% Initial summary fetch & display
+  Agent --> |call| GetSummaryTool["🧰 tool: get_gcs_summary()<br/>(reads summary JSON from GCS)"]:::tool
+  GetSummaryTool --> Summary["📄 Display: Optimizer Summary<br/>(summary.json from GCS)"]:::data
+
+  %% User choice after summary
+  Summary --> Choice{"🔀 What would you like to do?"}:::decision
+  Choice --> |Option 2: Detailed plan| ConfirmFetch{"❗ Confirm fetch detailed plan?"}:::confirm
+  Choice --> |Option 1: Scenario planner| ConfirmPlanner{"❗ Confirm enter scenario planner?"}:::confirm
+
+  %% Option 2 path (detailed plan)
+  ConfirmFetch -->|User confirms| FetchBQTool["🧰 tool: fetch_bigquery_table()<br/>(fixed optimized-table)"]:::tool
+  ConfirmFetch -->|User cancels| CanceledFetch["✋ Action canceled — back to summary"]:::human
+  FetchBQTool --> FormatDetail["🧾 Agent formats detailed plan"]:::proc
+  FormatDetail --> UI
+
+  %% Option 1 path (scenario planner)
+  ConfirmPlanner -->|User confirms| FetchProductsTool["🧰 tool: fetch_products_from_bq()"]:::tool
+  ConfirmPlanner -->|User cancels| CanceledPlanner["✋ Action canceled — back to summary"]:::human
+  FetchProductsTool --> ProductList["📋 Display product list for constraints"]:::data
+  ProductList --> UserSetsConstraints["🛠️ User sets constraints (UI)"]:::human
+  UserSetsConstraints --> PrepareParams["⚙️ Agent validates & prepares params"]:::proc
+
+  %% Before running optimizer: final confirmation
+  PrepareParams --> ConfirmRun{"❗ Confirm run optimizer with these constraints?"}:::confirm
+  ConfirmRun -->|User confirms| RunPipelineTool["🧰 tool: run_optimizer_pipeline(params)<br/>(submit Vertex AI pipeline)"]:::tool
+  ConfirmRun -->|User cancels| CanceledRun["✋ Run canceled — back to constraints"]:::human
+
+  %% Pipeline execution & monitoring
+  RunPipelineTool --> Vertex["🔁 Vertex AI Pipeline (optimizer)"]:::cloud
+  Vertex --> |writes detailed plan| BQ["💾 BigQuery (optimized plan table)"]:::data
+  Vertex --> |writes summary| GCS["🗂️ GCS (summary.json)"]:::data
+  Vertex --> |job id| CheckStatusTool["🧰 tool: check_pipeline_status(job_id)"]:::tool
+  CheckStatusTool --> StatusPoll{"⏳ Poll until pipeline completes"}:::proc
+  StatusPoll --> |completed| GetSummaryTool
+
+  %% Styling & legend
+  classDef ui fill:#f0f9ff,stroke:#2b7bb9,stroke-width:2px,color:#03396c;
+  classDef agent fill:#fff4e6,stroke:#ff8c42,stroke-width:2px,color:#7a2f00;
+  classDef tool fill:#f7f7f7,stroke:#9b59b6,stroke-width:2px,color:#3d1451,stroke-dasharray: 4 2;
+  classDef cloud fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#145214;
+  classDef data fill:#fff0f6,stroke:#c2185b,stroke-width:2px,color:#6a0036;
+  classDef confirm fill:#fffbea,stroke:#f39c12,stroke-width:2px,color:#7a4a00,stroke-dasharray: 2 2;
+  classDef decision fill:#ffffff,stroke:#6c757d,stroke-width:2px,color:#2b2b2b,shape:diamond;
+  classDef human fill:#f2f6ff,stroke:#1e88e5,stroke-width:2px,color:#063970;
+  classDef proc fill:#f0fff4,stroke:#28a745,stroke-width:2px,color:#073b16;
+
+  %% Assign classes to nodes
+  class GetSummaryTool,FetchBQTool,FetchProductsTool,RunPipelineTool,CheckStatusTool tool;
+  class Vertex cloud;
+  class UI agent;
+  class Agent agent;
+  class Summary,ProductList,BQ,GCS,FormatDetail,PrepareParams,Summary data;
+  class ConfirmFetch,ConfirmPlanner,ConfirmRun confirm;
+  class Choice decision;
+  class UserSetsConstraints,CanceledPlanner,CanceledRun,CanceledFetch human;
+  class StatusPoll,FormatDetail,PrepareParams proc;
+```
+
+
 ```mermaid
 flowchart TB
     subgraph User
