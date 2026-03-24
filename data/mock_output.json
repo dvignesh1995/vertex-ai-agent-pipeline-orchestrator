@@ -1,0 +1,72 @@
+[
+  {
+    "product_id": "BEV001",
+    "product_name": "Cola 500ml",
+    "category": "Beverages",
+    "discount_pct": 15,
+    "expected_sales": 2500
+  },
+  {
+    "product_id": "BEV002",
+    "product_name": "Orange Juice 1L",
+    "category": "Beverages",
+    "discount_pct": 15,
+    "expected_sales": 1700
+  },
+  {
+    "product_id": "BEV003",
+    "product_name": "Sparkling Water 750ml",
+    "category": "Beverages",
+    "discount_pct": 15,
+    "expected_sales": 1400
+  },
+  {
+    "product_id": "BEV004",
+    "product_name": "Energy Drink 250ml",
+    "category": "Beverages",
+    "discount_pct": 15,
+    "expected_sales": 2900
+  },
+  {
+    "product_id": "BEV005",
+    "product_name": "Green Tea 500ml",
+    "category": "Beverages",
+    "discount_pct": 15,
+    "expected_sales": 1600
+  },
+  {
+    "product_id": "SNK001",
+    "product_name": "Potato Chips 150g",
+    "category": "Snacks",
+    "discount_pct": 15,
+    "expected_sales": 3500
+  },
+  {
+    "product_id": "SNK002",
+    "product_name": "Chocolate Bar 100g",
+    "category": "Snacks",
+    "discount_pct": 15,
+    "expected_sales": 3200
+  },
+  {
+    "product_id": "SNK003",
+    "product_name": "Salted Pretzels 200g",
+    "category": "Snacks",
+    "discount_pct": 15,
+    "expected_sales": 2000
+  },
+  {
+    "product_id": "SNK004",
+    "product_name": "Trail Mix 250g",
+    "category": "Snacks",
+    "discount_pct": 15,
+    "expected_sales": 1300
+  },
+  {
+    "product_id": "SNK005",
+    "product_name": "Granola Bars 6pk",
+    "category": "Snacks",
+    "discount_pct": 15,
+    "expected_sales": 2200
+  }
+]

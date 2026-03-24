@@ -1,0 +1,61 @@
+[
+  {"product_id": "BEV001", "product_name": "Cola 500ml", "category": "Beverages", "discount_pct": 5, "expected_sales": 1200},
+  {"product_id": "BEV001", "product_name": "Cola 500ml", "category": "Beverages", "discount_pct": 10, "expected_sales": 1850},
+  {"product_id": "BEV001", "product_name": "Cola 500ml", "category": "Beverages", "discount_pct": 15, "expected_sales": 2500},
+  {"product_id": "BEV001", "product_name": "Cola 500ml", "category": "Beverages", "discount_pct": 20, "expected_sales": 3200},
+  {"product_id": "BEV001", "product_name": "Cola 500ml", "category": "Beverages", "discount_pct": 25, "expected_sales": 3800},
+
+  {"product_id": "BEV002", "product_name": "Orange Juice 1L", "category": "Beverages", "discount_pct": 5, "expected_sales": 800},
+  {"product_id": "BEV002", "product_name": "Orange Juice 1L", "category": "Beverages", "discount_pct": 10, "expected_sales": 1200},
+  {"product_id": "BEV002", "product_name": "Orange Juice 1L", "category": "Beverages", "discount_pct": 15, "expected_sales": 1700},
+  {"product_id": "BEV002", "product_name": "Orange Juice 1L", "category": "Beverages", "discount_pct": 20, "expected_sales": 2300},
+  {"product_id": "BEV002", "product_name": "Orange Juice 1L", "category": "Beverages", "discount_pct": 25, "expected_sales": 2800},
+
+  {"product_id": "BEV003", "product_name": "Sparkling Water 750ml", "category": "Beverages", "discount_pct": 5, "expected_sales": 600},
+  {"product_id": "BEV003", "product_name": "Sparkling Water 750ml", "category": "Beverages", "discount_pct": 10, "expected_sales": 950},
+  {"product_id": "BEV003", "product_name": "Sparkling Water 750ml", "category": "Beverages", "discount_pct": 15, "expected_sales": 1400},
+  {"product_id": "BEV003", "product_name": "Sparkling Water 750ml", "category": "Beverages", "discount_pct": 20, "expected_sales": 1900},
+  {"product_id": "BEV003", "product_name": "Sparkling Water 750ml", "category": "Beverages", "discount_pct": 25, "expected_sales": 2350},
+
+  {"product_id": "BEV004", "product_name": "Energy Drink 250ml", "category": "Beverages", "discount_pct": 5, "expected_sales": 1500},
+  {"product_id": "BEV004", "product_name": "Energy Drink 250ml", "category": "Beverages", "discount_pct": 10, "expected_sales": 2200},
+  {"product_id": "BEV004", "product_name": "Energy Drink 250ml", "category": "Beverages", "discount_pct": 15, "expected_sales": 2900},
+  {"product_id": "BEV004", "product_name": "Energy Drink 250ml", "category": "Beverages", "discount_pct": 20, "expected_sales": 3500},
+  {"product_id": "BEV004", "product_name": "Energy Drink 250ml", "category": "Beverages", "discount_pct": 25, "expected_sales": 4100},
+
+  {"product_id": "BEV005", "product_name": "Green Tea 500ml", "category": "Beverages", "discount_pct": 5, "expected_sales": 700},
+  {"product_id": "BEV005", "product_name": "Green Tea 500ml", "category": "Beverages", "discount_pct": 10, "expected_sales": 1100},
+  {"product_id": "BEV005", "product_name": "Green Tea 500ml", "category": "Beverages", "discount_pct": 15, "expected_sales": 1600},
+  {"product_id": "BEV005", "product_name": "Green Tea 500ml", "category": "Beverages", "discount_pct": 20, "expected_sales": 2100},
+  {"product_id": "BEV005", "product_name": "Green Tea 500ml", "category": "Beverages", "discount_pct": 25, "expected_sales": 2600},
+
+  {"product_id": "SNK001", "product_name": "Potato Chips 150g", "category": "Snacks", "discount_pct": 5, "expected_sales": 2000},
+  {"product_id": "SNK001", "product_name": "Potato Chips 150g", "category": "Snacks", "discount_pct": 10, "expected_sales": 2800},
+  {"product_id": "SNK001", "product_name": "Potato Chips 150g", "category": "Snacks", "discount_pct": 15, "expected_sales": 3500},
+  {"product_id": "SNK001", "product_name": "Potato Chips 150g", "category": "Snacks", "discount_pct": 20, "expected_sales": 4200},
+  {"product_id": "SNK001", "product_name": "Potato Chips 150g", "category": "Snacks", "discount_pct": 25, "expected_sales": 4900},
+
+  {"product_id": "SNK002", "product_name": "Chocolate Bar 100g", "category": "Snacks", "discount_pct": 5, "expected_sales": 1800},
+  {"product_id": "SNK002", "product_name": "Chocolate Bar 100g", "category": "Snacks", "discount_pct": 10, "expected_sales": 2500},
+  {"product_id": "SNK002", "product_name": "Chocolate Bar 100g", "category": "Snacks", "discount_pct": 15, "expected_sales": 3200},
+  {"product_id": "SNK002", "product_name": "Chocolate Bar 100g", "category": "Snacks", "discount_pct": 20, "expected_sales": 3900},
+  {"product_id": "SNK002", "product_name": "Chocolate Bar 100g", "category": "Snacks", "discount_pct": 25, "expected_sales": 4500},
+
+  {"product_id": "SNK003", "product_name": "Salted Pretzels 200g", "category": "Snacks", "discount_pct": 5, "expected_sales": 900},
+  {"product_id": "SNK003", "product_name": "Salted Pretzels 200g", "category": "Snacks", "discount_pct": 10, "expected_sales": 1400},
+  {"product_id": "SNK003", "product_name": "Salted Pretzels 200g", "category": "Snacks", "discount_pct": 15, "expected_sales": 2000},
+  {"product_id": "SNK003", "product_name": "Salted Pretzels 200g", "category": "Snacks", "discount_pct": 20, "expected_sales": 2600},
+  {"product_id": "SNK003", "product_name": "Salted Pretzels 200g", "category": "Snacks", "discount_pct": 25, "expected_sales": 3100},
+
+  {"product_id": "SNK004", "product_name": "Trail Mix 250g", "category": "Snacks", "discount_pct": 5, "expected_sales": 500},
+  {"product_id": "SNK004", "product_name": "Trail Mix 250g", "category": "Snacks", "discount_pct": 10, "expected_sales": 850},
+  {"product_id": "SNK004", "product_name": "Trail Mix 250g", "category": "Snacks", "discount_pct": 15, "expected_sales": 1300},
+  {"product_id": "SNK004", "product_name": "Trail Mix 250g", "category": "Snacks", "discount_pct": 20, "expected_sales": 1800},
+  {"product_id": "SNK004", "product_name": "Trail Mix 250g", "category": "Snacks", "discount_pct": 25, "expected_sales": 2200},
+
+  {"product_id": "SNK005", "product_name": "Granola Bars 6pk", "category": "Snacks", "discount_pct": 5, "expected_sales": 1100},
+  {"product_id": "SNK005", "product_name": "Granola Bars 6pk", "category": "Snacks", "discount_pct": 10, "expected_sales": 1600},
+  {"product_id": "SNK005", "product_name": "Granola Bars 6pk", "category": "Snacks", "discount_pct": 15, "expected_sales": 2200},
+  {"product_id": "SNK005", "product_name": "Granola Bars 6pk", "category": "Snacks", "discount_pct": 20, "expected_sales": 2800},
+  {"product_id": "SNK005", "product_name": "Granola Bars 6pk", "category": "Snacks", "discount_pct": 25, "expected_sales": 3300}
+]
